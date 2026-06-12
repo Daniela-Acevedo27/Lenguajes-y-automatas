@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma Web de Lenguajes y Autómatas</title>
+    <style>
+        /* --- ESTILOS VISUALES ESTILO GOOGLE SITES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #3c4043;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* Barra de Navegación Superior */
+        header {
+            background-color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 30px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-sitio {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1a73e8;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 10px;
+        }
+
+        /* Pestañas del Menú Principal */
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 8px 16px;
+            font-size: 15px;
+            font-weight: 500;
+            color: #5f6368;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .tab-btn:hover {
+            background-color: #f1f3f4;
+            color: #1a73e8;
+        }
+
+        .tab-btn.active {
+            background-color: #e8f0fe;
+            color: #1a73e8;
+            font-weight: 600;
+        }
+
+        /* Banner de Bienvenida */
+        .banner {
+            background: linear-gradient(135deg, #1a365d 0%, #1a73e8 100%);
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .banner h1 {
+            font-size: 30px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .banner p {
+            font-size: 15px;
+            opacity: 0.9;
+        }
+
+        /* Contenedor de Contenido */
+        .main-content {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 20px;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Secciones de las Páginas */
+        .page-section {
+            display: none; 
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 1px 2px 0 rgba(60,64,67,0.3);
+        }
+
+        .page-section.active {
+            display: block; 
+        }
+
+        h2 {
+            color: #1a365d;
+            font-size: 24px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #1a73e8;
+            padding-bottom: 8px;
+        }
+
+        h3 {
+            color: #1a73e8;
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 18px;
+            border-left: 3px solid #1a73e8;
+            padding-left: 8px;
+        }
+
+        p {
+            margin-bottom: 15px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Tarjetas de la sección Temario */
+        .grid-unidades {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .unidad-card {
+            background-color: #ffffff;
+            border: 1px solid #dadce0;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: left;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .btn-entrar {
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            font-size: 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: 500;
+            width: 100%;
+        }
+
+        .btn-entrar:hover {
+            background-color: #1557b0;
+        }
+
+        /* Estilos para listas de información */
+        ul {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+
+        /* Cuadro de resumen e información destacada */
+        .cuadro-informacion {
+            background-color: #f8f9fa;
+            border-left: 4px solid #1a365d;
+            padding: 20px;
+            margin-top: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .cuadro-informacion h4 {
+            color: #1a365d;
+            margin-bottom: 8px;
+        }
+
+        /* Pie de página */
+        footer {
+            background-color: #ffffff;
+            text-align: center;
+            padding: 20px;
+            font-size: 13px;
+            color: #5f6368;
+            border-top: 1px solid #dadce0;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo-sitio">Plataforma Autómatas</div>
+        <nav>
+            <ul>
+                <li><button id="btn-inicio" class="tab-btn active" onclick="cambiarPestana('inicio')">Inicio</button></li>
+                <li><button id="btn-temario" class="tab-btn" onclick="cambiarPestana('temario')">Unidades del Curso</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="banner">
+        <h1>Lenguajes y Autómatas</h1>
+        <p>Sitio web sobre el contenido del temario de Lenguajes y automatas</p>
+    </div>
+
+    <main class="main-content">
+
+        <section id="inicio" class="page-section active">
+            <h2>Bienvenida</h2>
+            <p>Esta plataforma web tiene como proposito principal el que tanto alumnos como docentes puedan manejar de manera libre, para revisar el contenido de la materia de Lenguajes Y Automatas. Aquí se encontraran todos los temas refrentes a cada unidad correspondiente, estructurados por temas para facilitar el estudio, la consulta rápida y promover el aprendizaje </p>
+            <p>La estructura lógica de este entorno se basa en fomentar el autoaprendizaje y que cada alumno encuentre eficiente y atractiva esta manera de apoyo, estuduiando a su propio ritmo.</p>
+            <p>Para que podamos visualizar el contenido de las 6 unidades, dirígete a la pestaña superior o haz clic en <strong>"Unidades del Curso"</strong>.</p>
+        </section>
+
+
+        <section id="temario" class="page-section">
+            <h2>Temario sobre Lenguajes y Automatas</h2>
+            <p>Haz clic en el botón de cualquier unidad para entrar directamente a el contenido de los temas.:</p>
+            
+            <div class="grid-unidades">
+                <div class="unidad-card">
+                    <div>
+                        <h3>Unidad 1</h3>
+                        <p>Introducción a la Teoría de Lenguajes Formales.</p>
+                    </div>
+                    <button class="btn-entrar" onclick="cambiarPestana('u1')">Entrar a Unidad</button>
+                </div>
+                <div class="unidad-card">
+                    <div>
+                        <h3>Unidad 2</h3>
+                        <p>Expresiones Regulares.</p>
+                    </div>
+                    <button class="btn-entrar" onclick="cambiarPestana('u2')">Entrar a Unidad</button>
+                </div>
+                <div class="unidad-card">
+                    <div>
+                        <h3>Unidad 3</h3>
+                        <p>Autómatas Finitos.</p>
+                    </div>
+                    <button class="btn-entrar" onclick="cambiarPestana('u3')">Entrar a Unidad</button>
+                </div>
+                <div class="unidad-card">
+                    <div>
+                        <h3>Unidad 4</h3>
+                        <p>Análisis Léxico.</p>
+                    </div>
+                    <button class="btn-entrar" onclick="cambiarPestana('u4')">Entrar a Unidad</button>
+                </div>
+                <div class="unidad-card">
+                    <div>
+                        <h3>Unidad 5</h3>
+                        <p>Análisis Sintáctico.</p>
+                    </div>
+                    <button class="btn-entrar" onclick="cambiarPestana('u5')">Entrar a Unidad</button>
+                </div>
+                <div class="unidad-card">
+                    <div>
+                        <h3>Unidad 6</h3>
+                        <p>Máquinas de Turing.</p>
+                    </div>
+                    <button class="btn-entrar" onclick="cambiarPestana('u6')">Entrar a Unidad</button>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="u1" class="page-section">
+            <h2>Unidad 1. Introducción a la Teoría de Lenguajes Formales</h2>
+            <p>Esta unidad establece los conceptos matemáticos fundamentales sobre los que se edifica la teoría de la computación, así como la arquitectura inicial de las herramientas encargadas de traducir el código fuente.</p>
+            
+            <div class="cuadro-informacion">
+                <h4>Resumen del Contenido Temático:</h4>
+                <ul>
+                    <li><strong>1.1 Alfabeto (&Sigma;):</strong> Es un conjunto finito y no vacío de símbolos o caracteres lógicos básicos. Tambien llamados letras o caracteres;es la base para construir cadenas dentro de un lenguaje.</p> En la teroria de lenguajes y automatas, el alfabeto representa el conjunto de simbolos de entrada que una maquina puede leer o procesar. </p>ejemplo:</p> el alfabeto binario &Sigma; = {0, 1}) </p> Alfabeto decimal &Sigma; ={1,2,3,4,5} </li>
+                    <li><strong>1.2 Cadenas:</strong> Una secuencia finita de símbolos tomados de un alfabeto determinado. Es un bloque de cosntruccion fundamental sobre el cual se estructuran los lenguajes formales y algunos programas. La longitud representa la cantidad de caracteres que contiene. La cadena vacía se denota formalmente como &epsilon;.</p> Partes de una cadena: a partir de una cadena podemos extraer segmentos mas cortos.</p> Subcadenas:cualquier secuencia de simbolos contiguos dentro de a cadena.</p> Cadena inversa: los simbolos leidos de izquierda a derecha.</p> Prefijo: Secuencias obtenidas al eliminar 0 o mas simbolos al final de la cadena. </p> Sufijo: Secuencias obtenidas al eliminar 0 o mas simbolos al inicio de la cadena.</p> OPERACIONES con cadenas </p> -Concatenacion de cadenas </p> -Potencia de cadenas </p> -Cerradura de Kleene o estrella </p> -Cerradura positiva </li>
+                    <li><strong>1.3 Lenguajes, tipos y herramientas:</strong> Un lenguaje es un conjunto de cadenas formadas a partir de un alfabeto común.Estos lenguajes formales son alalizados y procesados mediante automtas y gramaticas fomales.</p> Los lenguajes se clasifican segun la jerarquia de Chomsky:</p> -Lenguajes regulares:cadenas reconocidas por automatas finitos.</p> Lenguajes libres de contexto: reconocidos por automatas de pilas, que modelan la estructura d eun bloque y se describen gramaticamente. </p> lenguajes recursivos: reconocidos por la maquina de mayor poder computacional como lo es la maquina de turing. </p> Herramientas: </p> Analizador lexico: lee las secuencias de caracteres y los agrupa.  </p> Analisadores sintaticos:estructuras tukens en arboles. </li>
+                    <li><strong>1.4 Estructura de un traductor:</strong> Programas complejos encargados de recibir un programa escrito en un lenguaje fuente y transformarlo a un lenguaje destino equivalente.Se divide estructuralmente en dos etapas: Analisis y sitesis.</p> Analisador lexico. </p> Un traductor es un programa que tiene como entrada un texto escrito en un lenguaje (lenguaje fuente) y como salida produce un texto escrito en un lenguaje (lenguaje objeto) que preserva el significado de origen. Ejemplos de traductores son los ensambladores y los compiladores. </p> Un traductor se define como un programa que traduce o convierte desde un texto o programa escrito en un lenguaje fuente hasta un texto o programa equivalente escrito en un lenguaje destino produciendo, si cabe, mensajes de error. Los traductores engloban tanto a los compiladores (en los que el lenguaje destino suele ser código máquina) como a los intérpretes (en los que el lenguaje destino está constituido por las acciones atómicas que puede ejecutar el intérprete). </p> Fases del compilador o traductor: </p> Generador de Código Intermedio: Crea una representación abstracta del código fuente (similar a código ensamblador simplificado) que es independiente de la máquina. </p> Optimizador de Código: Mejora el código intermedio o el código destino para que sea más rápido o ocupe menos memoria. </p> Generador de Código: Traduce la representación intermedia al lenguaje destino final (código máquina, bytecode, o código en otro lenguaje).</p> Ejemplo: el como se lee la siguiente cadena int x = 5; </p> [Palabra reservada: int]</p>  [Identificador: x] </p> [Operador: =] </p> [Número: 5] [Delimitador: ;] </li>
+                    <li><strong>1.5 Fases de un compilador:</strong> Los compiladores son programas de computadora que traducen de un lenguaje a otro. Un compilador toma como su entrada un programa escrito en lenguaje fuente y produce un programa equivalente escrito en lenguaje objeto.</p> Se dividen en etapas analíticas (Frontend: análisis léxico, sintáctico y semántico) y etapas sintéticas (Backend: generación de código intermedio, optimización y generación de código objeto).</p> • Analizador léxico: lee la secuencia de caracteres de izquierda a derecha del programa fuente y agrupa las secuencias de caracteres en unidades con significado propio (componentes léxicos o “tokens” en ingles).</p>
+• Análisis sintáctico: determina si la secuencia de componentes léxicos sigue la sintaxis del lenguaje y obtiene la estructura jerárquica del programa en forma de árbol, donde los nodos son las construcciones de alto nivel del lenguaje.</p>
+
+Análisis semántico: realiza las comprobaciones necesarias sobre el árbol sintáctico para determinar el correcto significado del programa.Nos limitaremos al análisis semántico estático (en tiempo de compilación), donde es necesario hacer uso de la Tabla de símbolos, como estructura de datos para almacenar información sobre los identificadores que van surgiendo a lo largo del programa. El análisis semántico suele agregar atributos (como tipos de datos) a la estructura del árbol semántico.</p>
+
+• Generación y optimización de código intermedio: la optimización consiste en la calibración del árbol sintáctico donde ya no aparecen construcciones de alto nivel. Generando un código mejorado, ya no estructurado, más fácil de traducir directamente a código ensamblador o máquina, compuesto de un código de tres direcciones (cada instrucción tiene un operador, y la dirección de dos operándoos y un lugar donde guardar el resultado), también conocida como código intermedio.</p>
+
+• Generación de código objeto: toma como entrada la representación intermedia y genera el código objeto. La optimización depende de la máquina, es necesario conocer el conjunto de instrucciones, la representación de los datos (número de bytes), modos de direccionamiento, número y propósito de registros, jerarquía de memoria, encauzamientos, etc.</li>
+                </ul>
+            </div>
+            <button class="btn-entrar" style="width: auto; margin-top: 20px;" onclick="cambiarPestana('temario')">&larr; Volver </button>
+        </section>
+<div class="contenedor-imagen">
+    <img src="imagen1.png" alt="Esquema Teórico">
+</div>
+        <section id="u2" class="page-section">
+            <h2>Unidad 2. Expresiones Regulares</h2>
+            <p>Las expresiones regulares representan las herramientas algebraicas fundamentales que nos permiten describir de manera matemática e identificar con precisión los lenguajes regulares.</p>
+            
+            <div class="cuadro-informacion">
+                <h4>Resumen del Contenido Temático:</h4>
+                <ul>
+
+                    <li><strong>2.1 Definición formal de una ER:</strong> Notación matemática que define un lenguaje regular utilizando constantes simbólicas (como el conjunto vacío o la cadena vacía) combinadas mediante los operadores lógicos de unión, concatenación y la clausura de Kleene (*).</p>
+ Una Expresión Regular (ER) es una notación matemática compacta y algebraica que sirve para definir, de manera exacta, a un lenguaje regular. En lugar de listar todas las cadenas válidas de un lenguaje (lo cual sería imposible si el lenguaje es infinito), una ER establece un patrón constructivo estructurado a partir de reglas base e inductivas.
+Formalmente, dada la existencia de un alfabeto $\Sigma$, las expresiones regulares se construyen bajo los siguientes tres pilares fundamentales:</p>
+•	Constantes simbólicas primitivas: El conjunto vacío ($\emptyset$), la cadena vacía ($\epsilon$), y cualquier símbolo individual $a$ que pertenezca al alfabeto ($a \in \Sigma$).</p>
+
+•	Operadores lógicos y de unión: Las expresiones se combinan mediante la unión (denotada como $+$ o $|$, que representa una alternativa lógica "O"), la concatenación (la unión secuencial de símbolos, como $ab$), y la clausura o cierre de Kleene ($^*$), que permite la repetición de un patrón cero o más veces.</p>
+
+•	Identidad matemática: Toda expresión regular tiene un autómata finito equivalente; matemáticamente, si $R$ es una expresión regular, entonces $L(R)$ es el lenguaje regular exacto que describe.
+
+</li>
+                    <li><strong>2.2 Diseño de ER:</strong> Proceso algorítmico y lógico para construir patrones matemáticos orientados a identificar conjuntos específicos de cadenas válidas.</p> El Diseño de Expresiones Regulares es un proceso puramente algorítmico, lógico y deductivo. Consiste en traducir un requerimiento o restricción del lenguaje natural (por ejemplo: "todas las cadenas que inicien con 1 y tengan un número par de 0s") a una estructura matemática formal y optimizada, evitando ambigüedades.</p>
+Para diseñar una ER de forma correcta, se deben seguir estos pasos y criterios lógicos:</p>
+•	Identificación del alfabeto y el patrón base: Determinar qué símbolos son válidos y aislar la parte obligatoria o "núcleo" que la cadena debe cumplir.</p>
+•	Uso estratégico de operadores: Aplicar la unión para manejar ramificaciones o decisiones lógicas alternativas, y la clausura de Kleene para modelar ciclos, bucles o elementos opcionales infinitos.</p>
+•	Delimitación de fronteras: Asegurar que el patrón no sea "permisivo de más" (que acepte cadenas inválidas) ni "restrictivo de más" (que rechace cadenas correctas). Se diseña pensando en los casos límite, como las cadenas de longitud mínima o la cadena vacía.</p>
+</li>
+                    <li><strong>2.3 Aplicaciones en problemas reales:</strong> Implementación práctica en motores de búsqueda de texto, validaciones automatizadas de formatos (como correos o teléfonos) y filtrados de flujos de datos en ingeniería de software.Lejos de quedarse en la teoría matemática, las expresiones regulares son una de las herramientas de software más potentes y utilizadas en el día a día de la ingeniería de sistemas y la programación de aplicaciones. Al ser reconocidas eficientemente por el hardware mediante autómatas, su velocidad de ejecución es sumamente alta.</p>
+Sus principales implementaciones prácticas en el mundo real incluyen:</p>
+•	Validaciones automatizadas de formatos: Motores que verifican en milisegundos si los datos introducidos por un usuario en un formulario web cumplen con un estándar internacional estricto (como estructuras de correos electrónicos, números telefónicos, códigos postales o contraseñas seguras).</p>
+•	Motores de búsqueda y sustitución de texto: Herramientas esenciales en editores de código (como VS Code) y bases de datos para buscar patrones complejos dentro de miles de líneas de texto plano, permitiendo realizar cambios masivos y refactorizaciones mediante comandos rápidos.</p>
+•	Análisis Léxico en Compiladores: Es la base de herramientas como Lex o Flex. El compilador utiliza expresiones regulares para escanear el código fuente que escribe el programador, aislar los caracteres y agruparlos en categorías lógicas organizadas (tokens) antes de validar la sintaxis general.
+</li>
+                </ul>
+            </div>
+            <button class="btn-entrar" style="width: auto; margin-top: 20px;" onclick="cambiarPestana('temario')">&larr; Volver al Menú de Unidades</button>
+        </section>
+
+        <section id="u3" class="page-section">
+            <h2>Unidad 3. Autómatas Finitos</h2>
+            <p>Se estudia el modelado lógico y estructural de los sistemas de computación con estados de memoria finita encargados del reconocimiento sistemático de lenguajes regulares.</p>
+            
+            <div class="cuadro-informacion">
+                <h4>Resumen del Contenido Temático:</h4>
+                <ul>
+                    <li><strong>3.1 Definición y clasificación:</strong> Modelos abstractos compuestos por estados, transiciones, un estado inicial único y estados finales de aceptación. Se clasifican en Autómatas Finitos Deterministas (AFD) y Autómatas Finitos No Deterministas (AFND).</p> Los Autómatas Finitos son modelos matemáticos abstractos que representan sistemas lógicos con una cantidad limitada de memoria, la cual se expresa a través de un conjunto finito de estados. Su función principal es actuar como reconocedores de lenguajes regulares, procesando cadenas de caracteres símbolo por símbolo para determinar si son válidas o no.</p>
+Formalmente, se clasifican en dos grandes grupos según la naturaleza de sus reglas de transición:</p>
+•	Autómatas Finitos Deterministas (AFD): Son aquellos donde, para cada estado y cada símbolo del alfabeto, existe una única transición posible hacia un estado siguiente. No permiten ambigüedad ni movimientos espontáneos.</p>
+•	Autómatas Finitos No Deterministas (AFND): Modelos más flexibles donde, desde un mismo estado y con el mismo símbolo de entrada, el sistema puede optar por múltiples estados destinos simultáneamente o realizar transiciones vacías ($\epsilon$), es decir, cambiar de estado sin consumir ningún carácter de la entrada.
+</li>
+                    <li><strong>3.2 Conversión AFND a AFD:</strong> Aplicación del método matemático de Construcción de Subconjuntos, garantizando que cualquier modelo no determinista pueda ser procesado por una computadora determinista real.</p>La Conversión de un AFND a un AFD es un proceso puramente algorítmico fundamentado en el Método de Construcción de Subconjuntos. Aunque los autómatas no deterministas son más fáciles de diseñar en papel debido a su flexibilidad, el hardware físico de una computadora real es intrínsecamente determinista y requiere instrucciones exactas sin ambigüedades para poder procesar la lógica.</p>
+El algoritmo opera agrupando los conjuntos de estados posibles del AFND (incluyendo sus clausuras-$\epsilon$) y transformando cada uno de estos subconjuntos en un único estado lógico nuevo dentro del AFD resultante. Este método matemático garantiza una equivalencia absoluta, demostrando teóricamente que ambos tipos de autómatas poseen exactamente el mismo poder de cómputo y reconocen el mismo lenguaje regular.
+</li>
+                    <li><strong>3.3 Representación de ER usando AFND:</strong> Implementación del Algoritmo de Thompson para la conversión directa de expresiones algebraicas en autómatas finitos estructurales con transiciones vacías (&epsilon;).</p>La Representación de Expresiones Regulares usando AFND establece el puente formal entre una ecuación algebraica y un modelo gráfico de estados. Para lograr esta conversión directa, se utiliza de manera estricta el Algoritmo de Thompson.</p>
+Este método toma una expresión regular compleja y la descompone en sus operaciones primitivas (unión, concatenación y clausura de Kleene), asignando a cada una de ellas una estructura de autómata base e interconectándolas sistemáticamente mediante transiciones vacías ($\epsilon$). El resultado final es un AFND estructural que emula a la perfección el comportamiento del patrón textual definido en la ER, sirviendo como el primer paso práctico para construir herramientas automatizadas de reconocimiento de patrones.
+</li>
+                    <li><strong>3.4 Minimización de estados:</strong> Algoritmo enfocado en reducir al número óptimo e irreductible la cantidad de estados lógicos necesarios en un AFD manteniendo el mismo comportamiento de reconocimiento.La Minimización de Estados es un proceso de optimización algorítmica cuyo objetivo es reducir al número mínimo indispensable la cantidad de estados lógicos de un AFD, eliminando la redundancia sin alterar en lo absoluto el comportamiento del autómata ni el lenguaje que este reconoce.</p>
+A través de algoritmos formales (como el Algoritmo de particionamiento de Hopcroft o el de Moore), el proceso analiza el autómata para identificar y fusionar estados equivalentes (aquellos que, ante las mismas cadenas de entrada, producen exactamente el mismo comportamiento de aceptación o rechazo) y descartar estados inaccesibles (aquellos que jamás pueden ser alcanzados desde el estado inicial). Un AFD mínimo es crucial en la ingeniería de software, ya que reduce drásticamente el consumo de memoria y acelera la velocidad de ejecución del sistema.
+</li>
+                    <li><strong>3.5 Aplicaciones:</strong> Diseño de hardware, circuitos secuenciales y analizadores de texto automatizados.Los conceptos teóricos de los autómatas finitos tienen un impacto directo y crucial en el desarrollo tecnológico del mundo real, implementándose principalmente en tres áreas de la ingeniería:</p>
+•	Diseño de hardware y circuitos secuenciales: Son la base de la arquitectura de computadoras para modelar el comportamiento de las unidades de control de los procesadores, controladores de semáforos, sistemas embebidos y máquinas de estado en hardware digital.</p>
+•	Analizadores de texto automatizados: Implementación de motores de búsqueda avanzados, filtros de seguridad en redes (firewalls) que detectan patrones de ataques maliciosos en flujos de datos en tiempo real, y validadores de cadenas lógicas.</p>
+•	Fase Léxica de Compiladores: Los códigos fuente son procesados mediante el equivalente de un AFD optimizado de alta velocidad, aislando de forma instantánea las palabras clave, operadores y variables para dar paso a la validación estructural del software.
+</li>
+                </ul>
+            </div>
+            <button class="btn-entrar" style="width: auto; margin-top: 20px;" onclick="cambiarPestana('temario')">&larr; Volver al Menú de Unidades</button>
+        </section>
+
+        <section id="u4" class="page-section">
+            <h2>Unidad 4. Análisis Léxico</h2>
+            <p>Esta unidad analiza la primera fase del Frontend de un compilador, cuya función crítica es el procesamiento inicial del flujo plano de caracteres del código fuente.</p>
+            
+            <div class="cuadro-informacion">
+                <h4>Resumen del Contenido Temático:</h4>
+                <ul>
+                    <li><strong>4.1 Funciones del analizador léxico:</strong> Leer carácter por carácter el programa fuente e ir agrupándolos en unidades lógicas con significado propio. </p>El Analizador Léxico, también conocido como scanner, constituye la primera fase indispensable de un compilador. Su función primordial es actuar como una interfaz entre el código fuente (que para la computadora es solo una secuencia plana e ininterrumpida de caracteres) y el analizador sintáctico.
+Para lograrlo, el analizador léxico realiza las siguientes tareas críticas de manera lineal:</p>
+•	Lectura carácter por carácter: Examina secuencialmente el flujo de texto del programa fuente.</p>
+•	Agrupación lógica: Identifica y reúne secuencias de caracteres que forman unidades con un significado propio dentro del lenguaje de programación.</p>
+•	Limpieza de código: Elimina elementos irrelevantes para la ejecución, tales como los espacios en blanco, tabulaciones, saltos de línea y los comentarios escritos por el programador.</p>
+•	Generación de flujo: Envía de forma consecutiva las unidades identificadas hacia la fase de análisis sintáctico.
+</li>
+                    <li><strong>4.2 Componentes léxicos, patrones y lexemas:</strong> Distinción formal entre el <em>Token</em> (categoría abstracta del componente), el <em>Patrón</em> (la regla matemática o ER que lo describe) y el <em>Lexema</em> (la cadena de texto real evaluada en el código).</p> Para comprender el funcionamiento del scanner, es matemáticamente obligatorio realizar una distinción formal entre tres conceptos que suelen confundirse, pero que operan en niveles lógicos distintos:</p>
+•	Token (Componente léxico): Es una categoría abstracta y nominal que representa a un elemento con un rol sintáctico definido en el lenguaje. Ejemplos de tokens son: Palabra_Clave, Identificador, Operador_Asignación o Constante_Numérica.</p>
+•	Patrón: Es la regla matemática o descripción formal que define qué forma deben tener los caracteres para pertenecer a un token específico. Estos patrones se describen de manera estricta utilizando expresiones regulares.</p>
+•	Lexema: Es la cadena de texto real, concreta y física que se lee en el código fuente y que coincide con el patrón de un token. Por ejemplo, si en el código aparece limite, ese texto es el lexema, cuyo patrón matemático coincide con la categoría (token) de Identificador.
+</li>
+                    <li><strong>4.3 Tabla de tokens:</strong> Estructura de datos generada e indexada para almacenar de forma ordenada cada componente léxico identificado junto con sus atributos.La Tabla de Tokens (estrechamente vinculada a la Tabla de Símbolos) es una estructura de datos centralizada, indexada y altamente optimizada que el analizador léxico genera y gestiona dinámicamente durante el escaneo del programa fuente.</p>
+Su propósito es almacenar de manera ordenada cada componente léxico identificado junto con sus respectivos atributos. Cuando el analizador encuentra un lexema (como el nombre de una variable), genera una entrada en esta tabla donde guarda información crucial para las etapas posteriores del compilador, incluyendo el tipo de dato, el ámbito (local o global), la dirección de memoria asignada o el valor de la constante, permitiendo búsquedas y verificaciones instantáneas durante la compilación.
+</li>
+                    <li><strong>4.4 Errores léxicos:</strong> Gestión y reporte de caracteres aislados o secuencias que violan los patrones válidos o no pertenecen al alfabeto.</p> Un Error Léxico ocurre cuando el analizador encuentra un carácter aislado o una secuencia de caracteres que viola las reglas sintácticas elementales, impidiendo que coincida con alguno de los patrones definidos por las expresiones regulares del compilador.</p>
+La gestión y reporte de estos errores implica lo siguiente:</p>
+•	Detección de símbolos inválidos: Caracteres que ni siquiera pertenecen al alfabeto permitido por el lenguaje (por ejemplo, usar @ o $ en nombres de variables en un lenguaje que lo prohíbe).</p>
+•	Estrategias de recuperación: Ante un error, el analizador activa rutinas para intentar continuar con el escaneo del resto del archivo, empleando tácticas como el "modo pánico" (ignorar caracteres hasta encontrar un delimitador como ;), borrar caracteres espurios, o insertar caracteres omitidos para reportar la mayor cantidad de errores posibles en una sola corrida.
+</li>
+                    <li><strong>4.5 Generadores de analizadores léxicos:</strong> Introducción al uso de herramientas automáticas industriales especializadas en compilar expresiones regulares (como Lex o Flex). </p> En la ingeniería de software moderna, escribir un analizador léxico a mano línea por línea es una tarea ineficiente y propensa a fallas. Por ello, se introducen herramientas industriales automatizadas conocidas como Generadores de Analizadores Léxicos, siendo Lex y su versión libre Flex los estándares históricos más relevantes.</p>
+Estas herramientas especializadas funcionan bajo un enfoque declarativo: el ingeniero de sistemas no programa el código del scanner, sino que escribe un archivo de especificación donde define los tokens mediante expresiones regulares. El generador compila automáticamente estas expresiones algebraicas y, aplicando algoritmos teóricos (como el de Thompson y de minimización), construye un Autómata Finito Determinista (AFD) optimizado en código fuente de alto rendimiento (como C o C++), listo para ser integrado al compilador.
+</li>
+                </ul>
+            </div>
+            <button class="btn-entrar" style="width: auto; margin-top: 20px;" onclick="cambiarPestana('temario')">&larr; Volver al Menú de Unidades</button>
+        </section>
+
+        <section id="u5" class="page-section">
+            <h2>Unidad 5. Análisis Sintáctico</h2>
+            <p>Se estudian los conceptos avanzados encargados de validar la correcta estructura jerárquica y gramatical de las sentencias del lenguaje de programación.</p>
+            
+            <div class="cuadro-informacion">
+                <h4>Resumen del Contenido Temático:</h4>
+                <ul>
+                    <li><strong>5.1 Definición y clasificación de gramáticas:</strong> Estudio de las jerarquías de Chomsky sobre los diferentes tipos de lenguajes y sus restricciones formales.Una Gramática es un sistema matemático y deductivo formal que se utiliza para generar las cadenas válidas de un lenguaje mediante un conjunto de reglas estructurales. En las ciencias de la computación, el estudio de estos sistemas se rige estrictamente por la Jerarquía de Chomsky, la cual clasifica a las gramáticas en cuatro niveles lógicos (del Tipo 0 al Tipo 3) según las restricciones impuestas a sus reglas de producción:</p>
+•	Tipo 0 (Gramáticas sin restricciones): Generan lenguajes recursivamente enumerables y son reconocidas por las Máquinas de Turing.</p>
+•	Tipo 1 (Gramáticas sensibles al contexto): El contexto de los símbolos influye en su sustitución; son reconocidas por autómatas linealmente acotados.</p>
+•	Tipo 2 (Gramáticas libres de contexto): El núcleo del desarrollo de software, donde las sustituciones no dependen del entorno del símbolo.</p>
+•	Tipo 3 (Gramáticas regulares): Las más restrictivas, equivalentes a las expresiones regulares y procesadas por autómatas finitos.</p>
+</li>
+                    <li><strong>5.2 Gramáticas Libres de Contexto (GLC):</strong> Estructuras matemáticas compuestas por variables, terminales, producciones y un símbolo inicial, usadas para especificar la sintaxis formal de los lenguajes de programación.</p>Las Gramáticas Libres de Contexto (estructuras Tipo 2) constituyen el pilar matemático fundamental para describir y especificar la sintaxis formal de prácticamente todos los lenguajes de programación modernos. Se denominan "libres de contexto" porque sus reglas permiten sustituir una variable de forma aislada, sin importar qué símbolos la rodeen.</p>
+Formalmente, una GLC se define matemáticamente como una tupla de cuatro elementos:</p>
+$$G = (V, \Sigma, P, S)$$</p>
+•	Variables ($V$): Conjunto finito de símbolos no terminales que pueden ser sustituidos.</p>
+•	Terminales ($\Sigma$): Conjunto finito de símbolos que forman las cadenas finales (los tokens del código).</p>
+•	Producciones ($P$): Reglas de sustitución que toman una variable y la transforman en una combinación de terminales y no terminales.</p>
+•	Símbolo inicial ($S$): El punto de partida de la gramática ($S \in V$).</p>
+</li>
+                    <li><strong>5.3 Árboles de derivación:</strong> Representaciones gráficas que demuestran de forma estructurada cómo se deducen las cadenas válidas a partir de las reglas de la GLC.Un Árbol de Derivación (o árbol sintáctico) es una representación gráfica, jerárquica y geométrica que demuestra de forma estructurada cómo se deduce una cadena específica a partir de las reglas de producción de una GLC. Permite visualizar de forma nítida la semántica y la jerarquía de las operaciones en un bloque de código.</p>
+Dentro de su estructura matemática, el nodo raíz representa exclusivamente al símbolo inicial ($S$), los nodos internos corresponden a las variables no terminales que fueron sustituidas, y las hojas del árbol, leídas de izquierda a derecha, conforman la cadena final de terminales generada. Esta herramienta es crucial para que el compilador entienda el orden de precedencia (por ejemplo, si una multiplicación se debe ejecutar antes que una suma).
+</li>
+                    <li><strong>5.6 Eliminación de ambigüedad:</strong> Reestructuración algorítmica de gramáticas que generan más de un árbol de derivación para evitar confusiones sintácticas en la traducción.Se dice que una gramática es ambigua si es capaz de generar dos o más árboles de derivación completamente diferentes para una misma cadena de entrada. En la ingeniería de software, la ambigüedad es un error crítico, ya que provoca que una misma línea de código pueda ser interpretada y ejecutada de dos maneras distintas por el compilador, generando fallas de lógica.</p>
+La Eliminación de Ambigüedad es un proceso de reestructuración algorítmica y algebraica sobre la gramática. Consiste en reescribir las reglas de producción introduciendo nuevas variables intermedias y niveles jerárquicos. De este modo, se restringe matemáticamente el flujo de sustitución para forzar un único camino de derivación posible, garantizando una traducción limpia y predecible.
+</li>
+                    <li><strong>5.7 Tipos de analizadores sintácticos:</strong> Clasificación general en técnicas descendentes (Top-Down, como LL) y técnicas ascendentes (Bottom-Up, como LR).El Analizador Sintáctico (parser) es la fase del compilador que recibe los tokens del analizador léxico y comprueba si respetan la estructura de la gramática. Según la estrategia matemática que utilicen para construir el árbol de derivación, se clasifican en dos grandes familias:</p>
+•	Analizadores Descendentes (Top-Down): Construyen el árbol desde la raíz (símbolo inicial) hacia las hojas (la cadena de tokens). Un ejemplo clásico son los analizadores de tipo LL, que leen de izquierda a derecha y construyen una derivación por la izquierda.</p>
+•	Analizadores Ascendentes (Bottom-Up): Comienzan desde las hojas (los tokens reales) e intentan "reducir" y agrupar los símbolos hacia arriba hasta llegar a la raíz. Son representados por las técnicas LR, las cuales son más potentes y utilizadas a nivel industrial por herramientas automáticas.
+</li>
+                    <li><strong>5.8 First y Follow:</strong> Funciones matemáticas de conjuntos utilizadas de forma determinista para armar las tablas de análisis predictivo del tipo LL(1).Las funciones First (Primero) y Follow (Siguiente) son operaciones matemáticas de conjuntos indispensables para el desarrollo de analizadores sintácticos deterministas de tipo predictivo, específicamente los LL(1). Permiten que el compilador sepa exactamente qué regla de producción aplicar leyendo un solo token, evitando tener que adivinar o regresar en el código (backtracking).</p>
+•	First ($X$): Es el conjunto de todos los símbolos terminales que pueden aparecer al inicio de las cadenas derivadas de la variable $X$.</p>
+•	Follow ($A$): Es el conjunto de símbolos terminales que pueden aparecer inmediatamente a la derecha de la variable $A$ en alguna estructura de derivación.</p>
+Con los resultados de estos dos conjuntos, el sistema construye de manera determinista la tabla de análisis sintáctico, automatizando el proceso de validación estructural del software.
+</li>
+                </ul>
+            </div>
+            <button class="btn-entrar" style="width: auto; margin-top: 20px;" onclick="cambiarPestana('temario')">&larr; Volver al Menú de Unidades</button>
+        </section>
+
+        <section id="u6" class="page-section">
+            <h2>Unidad 6. Máquinas de Turing</h2>
+            <p>Módulo dedicado al estudio del modelo abstracto e ideal definitivo de la computación teórica y la decidibilidad algorítmica.</p>
+            
+            <div class="cuadro-informacion">
+                <h4>Resumen del Contenido Temático:</h4>
+                <ul>
+                    <li><strong>6.1 Definición formal:</strong> Tupla matemática que define un autómata provisto de una cinta de memoria de longitud infinita y un cabezal móvil capaz de realizar operaciones de lectura y escritura de caracteres.La Máquina de Turing (MT) es el modelo matemático definitivo de la teoría de la computación, propuesto por Alan Turing para representar el concepto abstracto de un algoritmo. A diferencia de los autómatas finitos o de pila, una Máquina de Turing posee la capacidad tanto de leer como de escribir en su memoria, y puede moverse de manera bidireccional, lo que le otorga el máximo poder de cómputo conocido (Equivalencia de Turing).</p>
+Formalmente, una Máquina de Turing se define como una tupla de 7 elementos:</p>
+$$M = (Q, \Sigma, \Gamma, \delta, q_0, B, F)$$</p>
+•	Estados ($Q$): Conjunto finito de estados lógicos internos.</p>
+•	Alfabeto de entrada ($\Sigma$): Conjunto de símbolos permitidos en la cadena inicial.</p>
+•	Alfabeto de la cinta ($\Gamma$): Símbolos que pueden escribirse en la cinta ($\Sigma \subset \Gamma$).</p>
+•	Función de transición ($\delta$): Dictamina el comportamiento del sistema: $\delta(q, X) = (p, Y, D)$. Ante un estado y un símbolo, la máquina cambia al estado $p$, escribe el símbolo $Y$ y mueve el cabezal en la dirección $D$ (Izquierda [$L$] o Derecha [$R$]).</p>
+•	Estado inicial ($q_0$) y Finales ($F$): El punto de partida ($q_0 \in Q$) y el conjunto de estados de aceptación ($F \subseteq Q$).</p>
+•	Símbolo blanco ($B$): Elemento especial que llena la cinta de memoria infinita fuera de la entrada ($B \in \Gamma$).</p>
+</li>
+                    <li><strong>6.2 Construcción modular:</strong> Metodología de diseño avanzado para estructurar Máquinas de Turing complejas a través de la interconexión de bloques lógicos o submáquinas conceptuales más pequeñas.Diseñar una Máquina de Turing para resolver problemas complejos (como multiplicaciones, funciones matemáticas o validaciones avanzadas) directamente a nivel de transiciones elementales es una tarea sumamente difícil y propensa a errores. Para solucionar esto, se aplica la Construcción Modular.</p>
+Esta metodología funciona bajo el enfoque de "divide y vencerás", estructurando una máquina compleja mediante la interconexión de bloques lógicos independientes o submáquinas conceptuales más pequeñas previamente probadas. </p>Por ejemplo, se crean módulos básicos especializados únicamente en:</p>
+•	Desplazar el cabezal hacia la izquierda o derecha hasta encontrar un espacio en blanco (L o R).</p>
+•	Copiar o comparar bloques de caracteres.</p>
+•	Desplazar bloques de datos.</p>
+Al enlazar el estado de parada de un módulo con el estado inicial del siguiente, el ingeniero de software puede construir sistemas de cómputo robustos y de gran escala de manera ordenada y legible.
+</li>
+                    <li><strong>6.3 Lenguajes aceptados por la MT:</strong> Reconocimiento y clasificación de estructuras complejas conocidas como lenguajes recursivos y lenguajes recursivamente enumerables.Las Máquinas de Turing determinan los límites de lo que una computadora puede resolver. Según el comportamiento del autómata al procesar una cadena, los lenguajes de este nivel superior de la Jerarquía de Chomsky se clasifican en dos categorías formales:</p>
+•	Lenguajes Recursivos (Decidibles): Son aquellos lenguajes para los cuales existe una Máquina de Turing que, ante cualquier cadena de entrada, siempre se detiene. Si la cadena es válida, la máquina se detiene en un estado de aceptación; si no es válida, se detiene en un estado de rechazo. Existe un algoritmo definitivo para resolver el problema.</p>
+•	Lenguajes Recursivamente Enumerables (Turing-Aceptables): Son lenguajes más complejos donde, si la cadena pertenece al lenguaje, la máquina se detendrá y la aceptará. Sin embargo, si la cadena es inválida, la máquina podría quedarse ciclada en un bucle infinito sin detenerse jamás. Aquí radica el origen del famoso Problema de la Parada (Halting Problem), demostrando matemáticamente que existen problemas que las computadoras actuales son incapaces de resolver 
+</li>
+                </ul>
+            </div>
+            <button class="btn-entrar" style="width: auto; margin-top: 20px;" onclick="cambiarPestana('temario')">&larr; Volver al Menú de Unidades</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Tecnológico de Estudios Superiores de Huixquilucan &bull; Ingeniería en Sistemas Computacionales</p>
+    </footer>
+
+    <script>
+        function cambiarPestana(idSeccion) {
+            // Ocultar todas las secciones de las páginas
+            const secciones = document.querySelectorAll('.page-section');
+            secciones.forEach(sec => sec.classList.remove('active'));
+
+            // Mostrar la sección seleccionada de inmediato
+            document.getElementById(idSeccion).classList.add('active');
+
+            // Control visual de los botones superiores
+            const btnInicio = document.getElementById('btn-inicio');
+            const btnTemario = document.getElementById('btn-temario');
+            
+            btnInicio.classList.remove('active');
+            btnTemario.classList.remove('active');
+
+            if (idSeccion === 'inicio') {
+                btnInicio.classList.add('active');
+            } else if (idSeccion === 'temario' || idSeccion.startsWith('u')) {
+                btnTemario.classList.add('active');
+            }
+            
+            // Auto-scroll hacia arriba al cambiar de sección
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+    </script>
+</body>
+</html>
